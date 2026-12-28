@@ -1,0 +1,62 @@
+# Default configuration for the stock price forecasting project.
+# Every CLI command accepts --config and can override key values (tickers, dates,
+# model, sequence length) from the command line.
+
+seed: 42
+
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  start: "2015-01-01"
+  end: "2025-12-31"        # inclusive last date; yfinance end is exclusive (+1 day added)
+  tickers: [AAPL, MSFT, JPM, KO, XOM, TSLA]
+  adjust: true             # split- and dividend-adjusted prices (auto_adjust=True)
+  use_cache: true          # re-runs read cached raw files
+
+splits:                     # chronological split by target date
+  train: ["2015-01-01", "2022-12-31"]
+  val: ["2023-01-01", "2023-12-31"]
+  test: ["2024-01-01", "2025-12-31"]
+
+validation:
+  price_tolerance: 1e-6    # tolerance for low <= open, close <= high
+
+features:
+  feature_set: all         # returns_volume | all
+  seq_lens: [10, 20, 60]   # sequence lengths compared in T5
+
+baselines:
+  ridge_alpha: 1.0         # Ridge baseline on the same windows
+
+evaluation:
+  rmse_threshold_dollars: 5.0   # acceptance rule: test RMSE < $5
+
+training:
+  loss: mse                # mse | huber
+  huber_delta: 1.0
+  lr: 0.001
+  weight_decay: 0.0
+  batch_size: 64
+  max_epochs: 100
+  patience: 10             # early stopping
+  clip_norm: 1.0           # gradient norm clip
+  lr_factor: 0.5           # ReduceLROnPlateau
+  lr_patience: 5
+  min_lr: 1.0e-6
+  random_seeds: [0, 1, 2, 3, 4]   # final retrain seeds (5 seeds)
+  device: auto             # auto | cpu | cuda
+
+tuning:
+  n_trials: 20             # per model and sequence length
+  search_space:
+    hidden_size: [32, 64, 128]
+    num_layers: [1, 2]
+    dropout: [0.0, 0.2, 0.4]
+    lr_min: 1.0e-4
+    lr_max: 1.0e-2          # log-uniform
+    weight_decay: [0.0, 1.0e-5, 1.0e-4]
+    batch_size: [32, 64, 128]
+  losses: [mse, huber]     # loss is part of the random search
+
+model: lstm                 # rnn | lstm | ridge | naive
+seq_len: 20
