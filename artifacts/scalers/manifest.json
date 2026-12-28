@@ -1,0 +1,104 @@
+{
+  "created_at_utc": "2026-12-28T09:26:41+00:00",
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "JPM",
+    "KO",
+    "XOM",
+    "TSLA"
+  ],
+  "data_start": "2015-01-01",
+  "data_end": "2025-12-31",
+  "splits": {
+    "train": [
+      "2015-01-01",
+      "2022-12-31"
+    ],
+    "val": [
+      "2023-01-01",
+      "2023-12-31"
+    ],
+    "test": [
+      "2024-01-01",
+      "2025-12-31"
+    ]
+  },
+  "feature_sets": [
+    "returns_volume",
+    "all"
+  ],
+  "seq_lens": [
+    10,
+    20,
+    60
+  ],
+  "seed": 42,
+  "scaler_fit": "train only (features on train days t, targets with target_date in train)",
+  "summary": {
+    "tickers": {
+      "AAPL": {
+        "rows": 2766,
+        "warmup_rows_dropped": 33,
+        "first_valid_date": "2015-02-20"
+      },
+      "MSFT": {
+        "rows": 2766,
+        "warmup_rows_dropped": 33,
+        "first_valid_date": "2015-02-20"
+      },
+      "JPM": {
+        "rows": 2766,
+        "warmup_rows_dropped": 33,
+        "first_valid_date": "2015-02-20"
+      },
+      "KO": {
+        "rows": 2766,
+        "warmup_rows_dropped": 33,
+        "first_valid_date": "2015-02-20"
+      },
+      "XOM": {
+        "rows": 2766,
+        "warmup_rows_dropped": 33,
+        "first_valid_date": "2015-02-20"
+      },
+      "TSLA": {
+        "rows": 2766,
+        "warmup_rows_dropped": 33,
+        "first_valid_date": "2015-02-20"
+      }
+    },
+    "scalers": {
+      "returns_volume": {
+        "features": 3,
+        "feature_mean": [
+          0.00067,
+          -0.00029,
+          1.00611
+        ],
+        "target_mean": 0.0006795439335458641,
+        "target_scale": 0.021375733084882394
+      },
+      "all": {
+        "features": 13,
+        "feature_mean": [
+          0.000654,
+          0.022289,
+          0.000266,
+          -0.000138,
+          1.006504,
+          0.001387,
+          0.003196,
+          0.007004,
+          0.004347,
+          0.008801,
+          53.704762,
+          -5.2e-05,
+          0.017741
+        ],
+        "target_mean": 0.0006500440900396303,
+        "target_scale": 0.021419246035744854
+      }
+    }
+  }
+}

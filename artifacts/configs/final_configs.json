@@ -1,0 +1,210 @@
+{
+  "created_at_utc": "2026-12-28T10:26:46+00:00",
+  "tickers": [
+    "AAPL",
+    "MSFT",
+    "JPM",
+    "KO",
+    "XOM",
+    "TSLA"
+  ],
+  "data_start": "2015-01-01",
+  "data_end": "2025-12-31",
+  "splits": {
+    "train": [
+      "2015-01-01",
+      "2022-12-31"
+    ],
+    "val": [
+      "2023-01-01",
+      "2023-12-31"
+    ],
+    "test": [
+      "2024-01-01",
+      "2025-12-31"
+    ]
+  },
+  "feature_set": "all",
+  "feature_cols": [
+    "ret_1",
+    "hl_range",
+    "body",
+    "vol_log_change",
+    "vol_ratio",
+    "close_sma5",
+    "close_sma10",
+    "close_sma20",
+    "ema_ratio",
+    "mom_10",
+    "rsi_14",
+    "macd_hist_close",
+    "vol20"
+  ],
+  "seq_lens": [
+    10,
+    20,
+    60
+  ],
+  "n_trials_per_model_and_length": 20,
+  "search_space": {
+    "hidden_size": [
+      32,
+      64,
+      128
+    ],
+    "num_layers": [
+      1,
+      2
+    ],
+    "dropout": [
+      0.0,
+      0.2,
+      0.4
+    ],
+    "lr_min": 0.0001,
+    "lr_max": 0.01,
+    "weight_decay": [
+      0.0,
+      1e-05,
+      0.0001
+    ],
+    "batch_size": [
+      32,
+      64,
+      128
+    ]
+  },
+  "losses": [
+    "mse",
+    "huber"
+  ],
+  "retrain_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "selected_by": "validation RMSE of scaled return (common validation target dates)",
+  "models": {
+    "lstm": {
+      "feature_set": "all",
+      "seq_len": 60,
+      "trial": 3,
+      "model_config": {
+        "model_type": "lstm",
+        "input_size": 13,
+        "hidden_size": 64,
+        "num_layers": 2,
+        "dropout": 0.4
+      },
+      "train_config": {
+        "loss": "mse",
+        "huber_delta": 1.0,
+        "lr": 0.0072949664813612,
+        "weight_decay": 1e-05,
+        "batch_size": 64,
+        "max_epochs": 100,
+        "patience": 10,
+        "min_delta": 0.0,
+        "clip_norm": 1.0,
+        "lr_factor": 0.5,
+        "lr_patience": 5,
+        "min_lr": 1e-06
+      },
+      "selection": {
+        "metric": "validation RMSE of the scaled return",
+        "val_rmse_scaled": 0.8525614720589495,
+        "val_rmse_dollars_pooled": 3.67533926179352,
+        "val_skill_pooled": 0.0068331262435185,
+        "n_val": 1500
+      }
+    },
+    "rnn": {
+      "feature_set": "all",
+      "seq_len": 60,
+      "trial": 10,
+      "model_config": {
+        "model_type": "rnn",
+        "input_size": 13,
+        "hidden_size": 128,
+        "num_layers": 2,
+        "dropout": 0.0
+      },
+      "train_config": {
+        "loss": "huber",
+        "huber_delta": 1.0,
+        "lr": 0.0004839078584611,
+        "weight_decay": 0.0001,
+        "batch_size": 32,
+        "max_epochs": 100,
+        "patience": 10,
+        "min_delta": 0.0,
+        "clip_norm": 1.0,
+        "lr_factor": 0.5,
+        "lr_patience": 5,
+        "min_lr": 1e-06
+      },
+      "selection": {
+        "metric": "validation RMSE of the scaled return",
+        "val_rmse_scaled": 0.8593241462226289,
+        "val_rmse_dollars_pooled": 3.6865937573796215,
+        "val_skill_pooled": 0.0037918853128785,
+        "n_val": 1500
+      }
+    }
+  },
+  "ablation": {
+    "summary": [
+      {
+        "model": "lstm",
+        "seq_len": 60,
+        "feature_set": "all",
+        "n_features": 13,
+        "val_rmse_scaled_mean": 0.8594552300147041,
+        "val_rmse_scaled_std": 0.005315520664336294,
+        "val_rmse_dollars_mean": 3.6837296544801377,
+        "val_skill_mean": 0.004565836211062731,
+        "val_dir_acc_mean": 0.5377777777777778,
+        "n_seeds": 3
+      },
+      {
+        "model": "lstm",
+        "seq_len": 60,
+        "feature_set": "returns_volume",
+        "n_features": 3,
+        "val_rmse_scaled_mean": 0.8656310144925267,
+        "val_rmse_scaled_std": 0.0007102916548045872,
+        "val_rmse_dollars_mean": 3.6943693526383687,
+        "val_skill_mean": 0.0016907286346355965,
+        "val_dir_acc_mean": 0.536,
+        "n_seeds": 3
+      },
+      {
+        "model": "rnn",
+        "seq_len": 60,
+        "feature_set": "all",
+        "n_features": 13,
+        "val_rmse_scaled_mean": 0.8652473818719016,
+        "val_rmse_scaled_std": 7.394853605212649e-05,
+        "val_rmse_dollars_mean": 3.6972995766376933,
+        "val_skill_mean": 0.0008989101924397058,
+        "val_dir_acc_mean": 0.5295555555555556,
+        "n_seeds": 3
+      },
+      {
+        "model": "rnn",
+        "seq_len": 60,
+        "feature_set": "returns_volume",
+        "n_features": 3,
+        "val_rmse_scaled_mean": 0.8674121118570981,
+        "val_rmse_scaled_std": 0.0002556727687271265,
+        "val_rmse_dollars_mean": 3.6943572957342297,
+        "val_skill_mean": 0.0016939867060511797,
+        "val_dir_acc_mean": 0.5359999999999999,
+        "n_seeds": 3
+      }
+    ],
+    "note": "Chosen setup per model type retrained with seeds 0,1,2 on each feature set; same validation target dates."
+  }
+}

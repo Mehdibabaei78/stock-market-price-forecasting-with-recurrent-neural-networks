@@ -1,0 +1,14 @@
+feature
+ret_1
+hl_range
+body
+vol_log_change
+vol_ratio
+close_sma5
+close_sma10
+close_sma20
+ema_ratio
+mom_10
+rsi_14
+macd_hist_close
+vol20

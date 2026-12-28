@@ -71,3 +71,8 @@ secrets*
 
 # Recycle / OS junk
 $RECYCLE.BIN/
+
+# Course deliverables: report, results and trained models are tracked
+!reports/
+!reports/**
+!*.pdf
